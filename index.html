@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weekend Max Mara – Gift Guide 2025</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* =====================
+   BASE STYLES
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* =====================
+   INTRO
+===================== */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.intro-inner {
+  text-align: center;
+}
+
+.intro-line {
+  display: block;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+
+/* =====================
+   HERO
+===================== */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1520975922131-b6c7b6f08c59?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat;
+  transform: scale(1.15);
+}
+
+.hero-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 10vw;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* =====================
+   SECTIONS
+===================== */
+.editorial {
+  padding: 20vh 10vw;
+  max-width: 900px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 10vh 10vw;
+}
+
+.product {
+  height: 320px;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* =====================
+   REVEAL ANIMATION BASE
+===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding-left: 6vw;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-inner">
+    <span class="intro-line">Weekend Max Mara</span>
+    <span class="intro-line">Gift Guide</span>
+    <span class="intro-line">2025</span>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Timeless Gifts</h1>
+    <p>Curated pieces designed to be worn, gifted, and remembered.</p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section class="editorial reveal">
+  <h2>A Season of Elegance</h2>
+  <p>
+    Thoughtfully selected gifts inspired by modern femininity and timeless design.
+  </p>
+</section>
+
+<section class="product-grid">
+  <div class="product reveal">Product 01</div>
+  <div class="product reveal">Product 02</div>
+  <div class="product reveal">Product 03</div>
+</section>
+
+<script>
+/* =====================
+   GSAP LOGIC
+===================== */
+gsap.registerPlugin(ScrollTrigger);
+
+// LOCK SCROLL
+document.body.style.overflow = "hidden";
+
+/* INTRO TIMELINE */
+const introTL = gsap.timeline({
+  defaults: {
+    ease: "power4.out",
+    duration: 1.2
+  }
+});
+
+introTL
+  .from(".intro-line", {
+    y: 120,
+    opacity: 0,
+    stagger: 0.18
+  })
+  .to(".intro-line", {
+    y: -100,
+    opacity: 0,
+    stagger: 0.1,
+    delay: 0.7
+  })
+  .to(".intro", {
+    yPercent: -100,
+    duration: 1.4,
+    ease: "power4.inOut",
+    onComplete: () => {
+      document.body.style.overflow = "auto";
+    }
+  })
+  .from(".hero-content", {
+    y: 60,
+    opacity: 0,
+    duration: 1
+  }, "-=0.6");
+
+/* HERO PARALLAX */
+gsap.to(".hero-bg", {
+  scale: 1,
+  scrollTrigger: {
+    trigger: ".hero",
+    start: "top top",
+    end: "bottom top",
+    scrub: true
+  }
+});
+
+/* SECTION REVEALS */
+gsap.utils.toArray(".reveal").forEach(el => {
+  gsap.to(el, {
+    opacity: 1,
+    y: 0,
+    duration: 1.2,
+    ease: "power4.out",
+    scrollTrigger: {
+      trigger: el,
+      start: "top 85%"
+    }
+  });
+});
+</script>
+
+</body>
+</html>
